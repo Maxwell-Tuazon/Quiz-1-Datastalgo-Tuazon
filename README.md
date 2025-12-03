@@ -1,3 +1,93 @@
+# Quiz-1-Datastalgo-Tuazon
+
+## Clone & Run
+
+1. Clone the repository:
+
+```powershell
+git clone https://github.com/Maxwell-Tuazon/Quiz-1-Datastalgo-Tuazon.git
+cd "Quiz-1-Datastalgo-Tuazon"
+```
+
+2. Install dependencies:
+
+```powershell
+npm install
+```
+
+3. Start the development server:
+
+```powershell
+npm start
+```
+
+Notes:
+- **Node**: This project uses `react-scripts` and was developed against recent Node.js versions. Use Node.js 16+ or 18+ for best compatibility.
+- If you need to build for production, run `npm run build`.
+
+## Project Overview & Background
+
+This project is a simple React frontend for a small computer store called **A & F** (Philippines). The app provides a basic product listing, product view page, and product detail pages.
+
+Chosen business justification
+- **Business**: A & F — a computer store in the Philippines.
+- **Current online presence**: The store currently does NOT have a full website. They maintain a Facebook page and a Google Sheets document for inventory/price lists.
+- **Problems observed**:
+  - The Facebook page lacks a complete product listing and structured product information (specs, images, SKUs, availability).
+  - The Google Sheet provided by the store has incomplete product details and is not optimized for browsing; it is not user-friendly for customers.
+  - The Google Sheet has copy-paste disabled and makes it difficult for users or staff to transfer information.
+  - No centralized, searchable, or browsable storefront exists; this limits customer reach and creates friction for purchasing decisions.
+
+Reasons for rehaul / why a website is needed
+- A proper website will provide:
+  - A complete, searchable product catalogue with images and detailed specs.
+  - Better SEO and discoverability compared to a Facebook-only presence.
+  - A more professional presentation to build customer trust.
+  - Easier internal management and updates (or foundation to integrate with a backend inventory system later).
+
+## Routes Included
+
+The app uses `react-router-dom` and includes the following routes (see `src/App.js`):
+
+- **`/`** : Home — `src/screens/HomeScreen.jsx` — Displays featured products, banners, or introductory content.
+- **`/products`** : Product View — `src/screens/ProductView.jsx` — Shows the full product catalogue and filtering/listing.
+- **`/product/:id`** : Product Detail — `src/screens/ProductDetail.jsx` — Shows product specifications, images, and details for a single product.
+
+Components of note:
+- `src/components/Header.jsx` — Navigation and site header.
+- `src/components/Footer.jsx` — Site footer.
+- `src/components/Product.jsx` — Product card used in lists.
+- `src/components/Rating.jsx` — Rating display component.
+
+## File Structure (important files)
+
+- `src/App.js` — Router and route definitions.
+- `src/index.js` — React entry point.
+- `src/screens/HomeScreen.jsx` — Home screen UI.
+- `src/screens/ProductView.jsx` — Product listing UI.
+- `src/screens/ProductDetail.jsx` — Product detail UI.
+- `src/products.js` — Static product data used by the app (seed/demo data).
+
+## Client Reference / Current Presence
+
+- **Facebook page (client)**: https://www.facebook.com/AnFBizz
+- **Inventory G-sheet (client)**: (https://docs.google.com/spreadsheets/d/1nS-7WkI467lnhNCQnr9uQLMnPqQQ_dWYgWYg0WXjzOg/edit?gid=252652698#gid=252652698) — the store currently uses a Google Sheet for inventory.
+
+If you have the exact links for A & F's Facebook page or Google Sheet, please replace the placeholders above so they can be included as references in this README.
+
+## How this project addresses the issues
+
+- Consolidates product information into an accessible web interface.
+- Makes product images and details browsable, searchable and linkable.
+- Prepares the frontend to be connected to a backend (API) or a CMS, replacing brittle Google Sheets.
+
+## Next steps / Recommendations
+
+- Add a lightweight backend or headless CMS to store full product data (images, specs, availability).
+- Add pagination, search, and filtering for the product list.
+- Add a product management admin UI for store staff to manage inventory online.
+- Add contact and ordering flows (or integrate with a marketplace / checkout system).
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
