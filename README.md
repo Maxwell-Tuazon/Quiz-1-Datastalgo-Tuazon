@@ -73,8 +73,6 @@ Components of note:
 - **Facebook page (client)**: https://www.facebook.com/AnFBizz
 - **Inventory G-sheet (client)**: (https://docs.google.com/spreadsheets/d/1nS-7WkI467lnhNCQnr9uQLMnPqQQ_dWYgWYg0WXjzOg/edit?gid=252652698#gid=252652698) — the store currently uses a Google Sheet for inventory.
 
-If you have the exact links for A & F's Facebook page or Google Sheet, please replace the placeholders above so they can be included as references in this README.
-
 ## How this project addresses the issues
 
 - Consolidates product information into an accessible web interface.
