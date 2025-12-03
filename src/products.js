@@ -69,9 +69,9 @@ const products = [
       'name': 'LG Ultragear 24GS60F-B LED IPS HDR10 180Hz FHD/GS',
       'image': '/images/LGUltragear.jpg',
       'description':
-        '24\" LG Ultragear 24GS60F-B LED IPS display, HDR10, 180Hz refresh rate, Full HD (1920x1080). Includes HDMI 2.0 and DisplayPort inputs; designed for fast-paced gaming with low response times and smooth visuals.',
+        '24" LG Ultragear 24GS60F-B LED IPS display, HDR10, 180Hz refresh rate, Full HD (1920x1080). Includes HDMI 2.0 and DisplayPort inputs; designed for fast-paced gaming with low response times and smooth visuals.',
       'brand': 'LG',
-      'category': 'Monitor',
+      'category': 'Peripherals',
       'price': 10078.88,
       'countInStock': 6,
       'rating': 4.4,

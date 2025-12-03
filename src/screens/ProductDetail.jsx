@@ -1,7 +1,7 @@
 import React from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import products from '../products'
-import { Row, Col, Image, Button, Card, Form } from 'react-bootstrap'
+import { Row, Col, Image, Button, Card, Form, Alert } from 'react-bootstrap'
 import Rating from '../components/Rating'
 import { useState } from 'react'
 
@@ -11,6 +11,7 @@ function ProductDetail() {
 
   const product = products.find(p => p._id === id)
   const [qty, setQty] = useState(1)
+  const [showSuccess, setShowSuccess] = useState(false)
 
   const handleBack = () => {
     try {
@@ -84,13 +85,30 @@ function ProductDetail() {
                 </Form.Group>
               )}
 
-              <Button
-                variant="primary"
-                disabled={product.countInStock === 0}
-                onClick={() => navigate(`/cart/${product._id}?qty=${qty}`)}
-              >
-                {product.countInStock === 0 ? 'Out of stock' : 'Add To Cart'}
-              </Button>
+              <div style={{ position: 'relative' }}>
+                <Button
+                  variant="primary"
+                  disabled={product.countInStock === 0}
+                  onClick={() => {
+                    // Show a brief success message instead of redirecting
+                    if (product.countInStock > 0) {
+                      setShowSuccess(true)
+                      setTimeout(() => setShowSuccess(false), 1800)
+                    }
+                  }}
+                >
+                  {product.countInStock === 0 ? 'Out of stock' : 'Add To Cart'}
+                </Button>
+
+                {showSuccess && (
+                  <Alert
+                    variant="success"
+                    style={{ position: 'absolute', right: 0, top: '-2.5rem', zIndex: 20 }}
+                  >
+                    Added to cart successfully
+                  </Alert>
+                )}
+              </div>
             </Card.Body>
           </Card>
         </Col>
