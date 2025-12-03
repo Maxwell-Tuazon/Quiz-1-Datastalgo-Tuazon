@@ -1,7 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-// Load Bootstrap CSS from node_modules first so it provides base styles
-import 'bootstrap/dist/css/bootstrap.min.css';
+// Load local Bootstrap CSS (overrides) from `src/bootstrap.min.css`
+import './bootstrap.min.css';
 import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';

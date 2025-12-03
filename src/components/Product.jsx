@@ -6,10 +6,14 @@ import{ Link } from 'react-router-dom'
 
 function Product({ product }) {
   return (
-    <Card className="my-3 p-3 rounded h-100">
+    <Card className="my-2 p-2 rounded h-100 product-card">
         <Link to={`/product/${product._id}`}>
-            <Card.Img src={product.image}/>
+            {product.countInStock === 0 && (
+                <div className="stock-badge" aria-hidden="false">Out of Stock</div>
+            )}
+            <Card.Img src={product.image} className="product-image" />
         </Link>
+
 
         <Card.Body>
             <Link to={`/product/${product._id}`} style={{ textDecoration: 'none' }}>
@@ -17,17 +21,14 @@ function Product({ product }) {
                     <strong>{product.name}</strong>
                 </Card.Title>
             </Link>
-        </Card.Body>
-
-        <Card.Text as="div">
-            <div className="my-3">
+            <div style={{ marginTop: '8px', marginBottom: '8px' }}>
                 <Rating value={product.rating} text={`${product.numReviews} reviews`} />
             </div>
-        </Card.Text>
+            <Card.Text as="h3" style={{ marginTop: '8px', marginBottom: '0' }}>
+                ₱{product.price.toLocaleString('en-PH')}
+            </Card.Text>
+        </Card.Body>
 
-        <Card.Text as="h3">
-            ${product.price}
-        </Card.Text>
     </Card>
   )
 }

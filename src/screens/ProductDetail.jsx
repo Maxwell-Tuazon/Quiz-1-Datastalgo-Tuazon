@@ -1,0 +1,102 @@
+import React from 'react'
+import { useParams, useNavigate } from 'react-router-dom'
+import products from '../products'
+import { Row, Col, Image, Button, Card, Form } from 'react-bootstrap'
+import Rating from '../components/Rating'
+import { useState } from 'react'
+
+function ProductDetail() {
+  const { id } = useParams()
+  const navigate = useNavigate()
+
+  const product = products.find(p => p._id === id)
+  const [qty, setQty] = useState(1)
+
+  const handleBack = () => {
+    try {
+      // If there is a usable history, go back; otherwise navigate to products
+      if (window && window.history && window.history.length > 1) {
+        navigate(-1)
+      } else {
+        navigate('/products')
+      }
+    } catch (err) {
+      navigate('/products')
+    }
+  }
+
+  if (!product) {
+    return (
+      <div>
+        <Button variant="light" onClick={handleBack} style={{ position: 'absolute', left: 10, top: 10 }}>
+            {'<- Back'}
+          </Button>
+        <h2>Product not found</h2>
+      </div>
+    )
+  }
+
+  return (
+    <div style={{ position: 'relative', paddingTop: 10 }}>
+      <Button
+        variant="light"
+        onClick={handleBack}
+        style={{ position: 'absolute', left: 10, top: 10, zIndex: 10, fontSize: 16 }}
+        aria-label="Go back"
+      >
+        {'<- Back'}
+      </Button>
+
+      <Row className="align-items-center">
+        <Col md={6} className="text-center">
+          <Image src={product.image} alt={product.name} fluid rounded />
+        </Col>
+        <Col md={6}>
+          <Card>
+            <Card.Body>
+              <Card.Title>{product.name}</Card.Title>
+              <Card.Subtitle className="mb-2 text-muted">{product.brand} • {product.category}</Card.Subtitle>
+
+              <div className="my-3">
+                <Rating value={product.rating} text={`${product.numReviews} reviews`} color="#f8e825" />
+              </div>
+
+              <Card.Text>{product.description}</Card.Text>
+              <h3>₱{product.price.toLocaleString('en-PH')}</h3>
+
+              <div className="my-3">
+                <strong>Stock: </strong>
+                {product.countInStock > 0 ? (
+                  <span>{product.countInStock} available</span>
+                ) : (
+                  <span className="text-danger">Out of stock</span>
+                )}
+              </div>
+
+              {product.countInStock > 0 && (
+                <Form.Group className="mb-3" controlId="qty">
+                  <Form.Label>Quantity</Form.Label>
+                  <Form.Select value={qty} onChange={e => setQty(Number(e.target.value))} style={{ maxWidth: 120 }}>
+                    {Array.from({ length: product.countInStock }, (_, i) => i + 1).map(x => (
+                      <option key={x} value={x}>{x}</option>
+                    ))}
+                  </Form.Select>
+                </Form.Group>
+              )}
+
+              <Button
+                variant="primary"
+                disabled={product.countInStock === 0}
+                onClick={() => navigate(`/cart/${product._id}?qty=${qty}`)}
+              >
+                {product.countInStock === 0 ? 'Out of stock' : 'Add To Cart'}
+              </Button>
+            </Card.Body>
+          </Card>
+        </Col>
+      </Row>
+    </div>
+  )
+}
+
+export default ProductDetail
