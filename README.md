@@ -86,6 +86,38 @@ Components of note:
 - Add a product management admin UI for store staff to manage inventory online.
 - Add contact and ordering flows (or integrate with a marketplace / checkout system).
 
+## Backend (Django REST) - Added for Quiz 2
+
+This repository now includes a minimal Django REST backend inside the `backend/` folder. The backend provides a `Product` model and three API endpoints required for the quiz:
+
+- `GET /api/` : API routes listing (returns links to endpoints)
+- `GET /api/products/` : List view - returns all products
+- `GET /api/products/<id>/` : Detail view - returns a single product by id
+
+Important notes and setup:
+
+- The backend uses environment variables. See `backend/.env.example` for required variables. Do NOT commit your real `backend/.env` file.
+- CORS is configured using `CORS_ALLOWED_ORIGINS` from environment variables. `CORS_ALLOW_ALL_ORIGINS` is not used.
+- A minimal `db.sqlite3` file is included at `backend/db.sqlite3` per the quiz instructions.
+- `backend/requirements.txt` lists required Python packages.
+
+To run the backend locally (recommended inside a Python virtual environment):
+
+```powershell
+cd backend
+python -m venv venv
+; .\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+copy .env.example .env
+# Edit .env to set SECRET_KEY and CORS_ALLOWED_ORIGINS
+python manage.py migrate
+python manage.py runserver
+```
+
+The frontend expects the API to be reachable (for local dev) at `http://localhost:8000/api/` and the frontend dev server runs on `http://localhost:3000` by default. Update `CORS_ALLOWED_ORIGINS` accordingly.
+
+Do not commit changes until you instruct me to — I have added the backend files and an empty `db.sqlite3` as requested.
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).

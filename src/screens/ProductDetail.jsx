@@ -1,17 +1,40 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
-import products from '../products'
-import { Row, Col, Image, Button, Card, Form, Alert } from 'react-bootstrap'
+import productsFallback from '../products'
+import axios from 'axios'
+import { Row, Col, Image, Button, Card, Form, Alert, Spinner } from 'react-bootstrap'
 import Rating from '../components/Rating'
-import { useState } from 'react'
 
 function ProductDetail() {
   const { id } = useParams()
   const navigate = useNavigate()
 
-  const product = products.find(p => p._id === id)
+  const [product, setProduct] = useState(null)
   const [qty, setQty] = useState(1)
   const [showSuccess, setShowSuccess] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState(null)
+
+  useEffect(() => {
+    const apiBase = process.env.REACT_APP_API_URL || ''
+    if (!apiBase) {
+      const p = productsFallback.find(p => String(p._id) === String(id))
+      setProduct(p)
+      return
+    }
+    setLoading(true)
+    axios.get(`${apiBase.replace(/\/$/, '')}/products/${id}/`)
+      .then(res => {
+        const p = res.data
+        if (p) p._id = p._id || String(p.id)
+        setProduct(p)
+        setLoading(false)
+      })
+      .catch(err => {
+        setError(err.response?.data || err.message || 'Not found')
+        setLoading(false)
+      })
+  }, [id])
 
   const handleBack = () => {
     try {
@@ -25,6 +48,16 @@ function ProductDetail() {
       navigate('/products')
     }
   }
+
+  if (loading) return <div className="text-center my-4"><Spinner animation="border" /></div>
+  if (error) return (
+    <div>
+      <Button variant="light" onClick={handleBack} style={{ position: 'absolute', left: 10, top: 10 }}>
+        {'<- Back'}
+      </Button>
+      <h2>Error: {error}</h2>
+    </div>
+  )
 
   if (!product) {
     return (

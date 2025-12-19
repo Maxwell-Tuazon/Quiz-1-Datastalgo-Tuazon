@@ -1,0 +1,122 @@
+[
+  {
+    "_id": "1",
+    "name": "AMD Ryzen 7 9800X3D",
+    "image": "/images/ryzen7.jpg",
+    "description": "High-performance desktop CPU with 8 cores and 16 threads, optimized for gaming and content creation. Features large cache and excellent single-threaded performance.",
+    "brand": "AMD",
+    "category": "CPU",
+    "price": 28999.00,
+    "countInStock": 5,
+    "rating": 4.7,
+    "numReviews": 12
+  },
+  {
+    "_id": "9",
+    "name": "AMD Ryzen 7 5700X",
+    "image": "/images/ryzen7.jpg",
+    "description": "8C/16T 36mb 65W AM4, Box. High-performance desktop CPU based on Zen 3 microarchitecture, optimized for gaming and multitasking with strong single-threaded performance.",
+    "brand": "AMD",
+    "category": "CPU",
+    "price": 11194.40,
+    "countInStock": 8,
+    "rating": 4.6,
+    "numReviews": 42
+  },
+  {
+    "_id": "7",
+    "name": "MSI RTX 5060 Ti Ventus 2X OC Plus 8G",
+    "image": "/images/5060ti16g.jpg",
+    "description": "Mid-range 16GB graphics card suitable for high-quality 1080p and 1440p gaming with efficient ray-tracing and AI upscaling features.",
+    "brand": "NVIDIA",
+    "category": "GPU",
+    "price": 25850.00,
+    "countInStock": 7,
+    "rating": 4.5,
+    "numReviews": 32
+  },
+  {
+    "_id": "2",
+    "name": "NVIDIA GeForce RTX 4090",
+    "image": "/images/rtx4090.jpg",
+    "description": "Flagship graphics card for extreme gaming and creative workloads. Delivers industry-leading ray tracing and AI-accelerated performance.",
+    "brand": "NVIDIA",
+    "category": "GPU",
+    "price": 115420.99,
+    "countInStock": 3,
+    "rating": 4.8,
+    "numReviews": 11
+  },
+  {
+    "_id": "3",
+    "name": "Gigabyte Aorus Z790 Master",
+    "image": "/images/aorusz790.jpg",
+    "description": "Premium Z790 motherboard with robust power delivery, advanced cooling, PCIe 5.0 support, and comprehensive connectivity for high-end builds.",
+    "brand": "Gigabyte",
+    "category": "Motherboard",
+    "price": 23528.82,
+    "countInStock": 6,
+    "rating": 4.4,
+    "numReviews": 45
+  },
+  {
+    "_id": "10",
+    "name": "LG Ultragear 24GS60F-B LED IPS HDR10 180Hz FHD/GS",
+    "image": "/images/LGUltragear.jpg",
+    "description": "24\" LG Ultragear 24GS60F-B LED IPS display, HDR10, 180Hz refresh rate, Full HD (1920x1080). Includes HDMI 2.0 and DisplayPort inputs; designed for fast-paced gaming with low response times and smooth visuals.",
+    "brand": "LG",
+    "category": "Peripherals",
+    "price": 10078.88,
+    "countInStock": 6,
+    "rating": 4.4,
+    "numReviews": 14
+  },
+  {
+    "_id": "4",
+    "name": "27 Asus ROG Swift PG27UQ Gaming Monitor",
+    "image": "/images/AsusPG27UQ.jpg",
+    "description": "High-refresh 27-inch gaming monitor with HDR, G-SYNC support, and excellent color accuracy—designed for competitive and immersive gaming.",
+    "brand": "Asus",
+    "category": "Peripherals",
+    "price": 76470.00,
+    "countInStock": 4,
+    "rating": 4.6,
+    "numReviews": 88
+  },
+  {
+    "_id": "5",
+    "name": "Logitech G502 HERO High Performance Gaming Mouse",
+    "image": "/images/G502HERO.jpg",
+    "description": "Ergonomic wired gaming mouse with high-precision HERO sensor, customizable weights, and programmable buttons for tailored performance.",
+    "brand": "Logitech",
+    "category": "Peripherals",
+    "price": 2999.99,
+    "countInStock": 12,
+    "rating": 4.3,
+    "numReviews": 210
+  },
+  {
+    "_id": "6",
+    "name": "64gb (dual 32gb) DDR5 6000mhz Tforce Delta Eco RGB Silver, CL38",
+    "image": "/images/64gbTforceDeltEco.jpg",
+    "description": "High-speed DDR5 memory kit (64GB) with RGB lighting, optimized for modern platforms and high-frequency multitasking or content workloads.",
+    "brand": "T-Force",
+    "category": "Storage",
+    "price": 17599.67,
+    "countInStock": 0,
+    "rating": 4.5,
+    "numReviews": 64
+  },
+  {
+    "_id": "8",
+    "name": "TeamGroup T-Force Cardea Z44L 2TB",
+    "image": "/images/TEAMGROUP-Z44L.jpg",
+    "description": "M.2 2280 PCIe Gen4x4 NVMe SSD with Graphene Heat Sink. Sequential R/W: 3500/3000 MB/s. PN: TM8FPL002TOC127. High-performance 2TB capacity with thermal management for sustained workloads.",
+    "brand": "TeamGroup",
+    "category": "Storage",
+    "price": 8200.00,
+    "countInStock": 0,
+    "rating": 4.7,
+    "numReviews": 28
+  }
+]
