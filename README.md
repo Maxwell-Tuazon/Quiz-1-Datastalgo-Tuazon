@@ -1,6 +1,6 @@
 # Quiz-1&2-Datastalgo-Tuazon
 
-## Clone & Run
+## Clone & Run (use backend for data)
 
 1. Clone the repository:
 
@@ -9,19 +9,32 @@ git clone https://github.com/Maxwell-Tuazon/Quiz-1-Datastalgo-Tuazon.git
 cd "Quiz-1&2-Datastalgo-Tuazon"
 ```
 
-2. Install dependencies:
+2. Start the Django backend (run this first in its own terminal):
 
 ```powershell
-npm install
+cd backend
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+copy .env.example .env
+# Edit backend/.env and set SECRET_KEY and add http://localhost:3000 to CORS_ALLOWED_ORIGINS
+python manage.py migrate
+python manage.py runserver
 ```
 
-3. Start the development server:
+3. Start the React frontend (in a separate terminal):
 
 ```powershell
+cd ..
+npm install
+# Create a .env file in the project root (React app) with the backend API base URL:
+# REACT_APP_API_URL=http://localhost:8000/api/
 npm start
 ```
 
 Notes:
+- **Backend-first**: The frontend is configured to fetch product data from the Django REST API at the `REACT_APP_API_URL` environment variable. Ensure the backend (`manage.py runserver`) is running on `http://localhost:8000` before opening the frontend.
+- **Static fallback**: `src/products.js` contains static seed/demo data. The app will use the backend API when `REACT_APP_API_URL` is set; `src/products.js` is only a local fallback for demo or offline use.
 - **Node**: This project uses `react-scripts` and was developed against recent Node.js versions. Use Node.js 16+ or 18+ for best compatibility.
 - If you need to build for production, run `npm run build`.
 
