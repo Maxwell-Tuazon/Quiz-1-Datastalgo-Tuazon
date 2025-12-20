@@ -32,6 +32,59 @@ npm install
 npm start
 ```
 
+## Quick Start — Windows (PowerShell)
+
+Follow these exact commands in PowerShell for the fastest setup (backend first):
+
+```powershell
+# Clone (if you haven't already)
+git clone https://github.com/Maxwell-Tuazon/Quiz-1-Datastalgo-Tuazon.git
+cd "Quiz-1-Datastalgo-Tuazon"
+
+# Backend (use a new terminal window)
+cd backend
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+copy .env.example .env
+# Edit backend/.env: set SECRET_KEY and set CORS_ALLOWED_ORIGINS=http://localhost:3000
+.\venv\Scripts\python.exe manage.py migrate
+.\venv\Scripts\python.exe manage.py runserver 0.0.0.0:8000
+
+# Frontend (in a separate terminal)
+cd ..
+Set-Content -Path .env -Value "REACT_APP_API_URL=http://localhost:8000/api/"
+npm install
+npm start
+```
+
+Notes and quick tips:
+- The repo includes a seeded `backend/db.sqlite3` so migrations may be a no-op — running `migrate` is safe and fast.
+- If the frontend can't reach the backend, ensure `CORS_ALLOWED_ORIGINS` in `backend/.env` includes `http://localhost:3000`.
+- If `localhost` refuses to connect, try `http://127.0.0.1:8000/api/` or bind Django to `0.0.0.0:8000` as above.
+
+## Troubleshooting
+
+- Confirm required versions: Node v16+ (18 recommended), npm, Python 3.10+.
+- Check processes and ports (PowerShell):
+
+```powershell
+netstat -ano | findstr ":8000"
+netstat -ano | findstr ":3000"
+```
+
+- On Windows you can run both servers as background jobs (PowerShell):
+
+```powershell
+Start-Job -Name DjangoServer -ScriptBlock {cd .\backend; .\venv\Scripts\python.exe manage.py runserver 0.0.0.0:8000}
+Start-Job -Name Frontend -ScriptBlock {npm start}
+Get-Job
+```
+
+- If you see CORS errors, add the frontend origin to `CORS_ALLOWED_ORIGINS` in `backend/.env` and restart the backend.
+- If `npm start` shows deprecation warnings, they are harmless for development; the app should still compile and run on http://localhost:3000.
+
+
 Notes:
 - **Backend-first**: The frontend is configured to fetch product data from the Django REST API at the `REACT_APP_API_URL` environment variable. Ensure the backend (`manage.py runserver`) is running on `http://localhost:8000` before opening the frontend.
 - **Static fallback**: `src/products.js` contains static seed/demo data. The app will use the backend API when `REACT_APP_API_URL` is set; `src/products.js` is only a local fallback for demo or offline use.
