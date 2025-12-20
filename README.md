@@ -1,4 +1,4 @@
-# Quiz-1-Datastalgo-Tuazon
+# Quiz-1&2-Datastalgo-Tuazon
 
 ## Clone & Run
 
@@ -6,7 +6,7 @@
 
 ```powershell
 git clone https://github.com/Maxwell-Tuazon/Quiz-1-Datastalgo-Tuazon.git
-cd "Quiz-1-Datastalgo-Tuazon"
+cd "Quiz-1&2-Datastalgo-Tuazon"
 ```
 
 2. Install dependencies:
@@ -109,14 +109,18 @@ python -m venv venv
 ; .\venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 copy .env.example .env
-# Edit .env to set SECRET_KEY and CORS_ALLOWED_ORIGINS
+# Edit `backend/.env` to set `SECRET_KEY` and `CORS_ALLOWED_ORIGINS` (include your frontend origin)
 python manage.py migrate
 python manage.py runserver
 ```
 
 The frontend expects the API to be reachable (for local dev) at `http://localhost:8000/api/` and the frontend dev server runs on `http://localhost:3000` by default. Update `CORS_ALLOWED_ORIGINS` accordingly.
 
-Do not commit changes until you instruct me to — I have added the backend files and an empty `db.sqlite3` as requested.
+Notes about Quiz 2 updates:
+- The README title and instructions reflect both Quiz 1 and Quiz 2 (repository label changed to `Quiz-1&2-Datastalgo-Tuazon`).
+- Both frontend and backend use environment variables (`REACT_APP_API_URL` in the frontend and `backend/.env` for the backend).
+- The backend includes `requirements.txt` and `backend/.env.example`. The repository `.gitignore` excludes local `node_modules` and Python virtual environments and ignores `backend/.env`.
+- A seeded `backend/db.sqlite3` is included per the quiz instructions.
 
 # Getting Started with Create React App
 
