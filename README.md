@@ -1,15 +1,17 @@
 # Quiz-1&2-Datastalgo-Tuazon
 
-## Clone & Run (use backend for data)
+## Quick Start (recommended — Windows PowerShell)
 
-1. Clone the repository:
+Follow these tested steps. Run the **backend first** in its own terminal, then the frontend in a separate terminal.
+
+1) Clone the repository
 
 ```powershell
 git clone https://github.com/Maxwell-Tuazon/Quiz-1-Datastalgo-Tuazon.git
 cd "Quiz-1&2-Datastalgo-Tuazon"
 ```
 
-2. Start the Django backend (run this first in its own terminal):
+2) Backend (Django REST API) — new terminal
 
 ```powershell
 cd backend
@@ -17,20 +19,35 @@ python -m venv venv
 .\venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 copy .env.example .env
-# Edit backend/.env and set SECRET_KEY and add http://localhost:3000 to CORS_ALLOWED_ORIGINS
-python manage.py migrate
-python manage.py runserver
+# Edit backend/.env and set SECRET_KEY and add your frontend origin to CORS_ALLOWED_ORIGINS (e.g. http://localhost:3000)
+.\venv\Scripts\python.exe manage.py migrate
+.\venv\Scripts\python.exe manage.py runserver 0.0.0.0:8000
 ```
 
-3. Start the React frontend (in a separate terminal):
+Optional: seed demo products (if you want fresh seed data)
+
+```powershell
+# If a management command is present
+.\venv\Scripts\python.exe manage.py seed_products
+# Or load the JSON fixture
+.\venv\Scripts\python.exe manage.py loaddata api/seed_products.json
+```
+
+3) Frontend (React) — separate terminal
 
 ```powershell
 cd ..
+# Create frontend .env in the project root with the backend API base URL
+Set-Content -Path .env -Value "REACT_APP_API_URL=http://localhost:8000/api/"
+
 npm install
-# Create a .env file in the project root (React app) with the backend API base URL:
-# REACT_APP_API_URL=http://localhost:8000/api/
 npm start
 ```
+
+Notes:
+- The frontend will fetch from the API at the value of `REACT_APP_API_URL`. Using a project-root `.env` is the simplest way in this repo.
+- If the frontend cannot reach the backend, ensure `CORS_ALLOWED_ORIGINS` in `backend/.env` includes `http://localhost:3000` and the backend is running on port 8000.
+- If you need to bind the backend to all interfaces (e.g. for testing from other devices), use `runserver 0.0.0.0:8000` as shown above.
 
 ## Quick Start — Windows (PowerShell)
 
